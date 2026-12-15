@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4226",
+  "ontologySha256": "a881b1060c23815a5c2bd52a725b16474b1843ede783ddbd7350b86f5bd85da8",
+  "ontologyMetadataSha256": "07abf68d829cc3cadf2dbf07ef46b607c626a9d6d55bbec71527761feafd03eb",
+  "sdkTreeSha256": "110fa56d604017f93d33a374f52e14b6ad8eef7dfc452ce8f200ad60fd482c07",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0d637fd5d6892c008a707389e4e0c74133edb8f395d8237ecfeb1420b0da476d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c587d63e1cba00c1b2ee846a504a7c6785e2facc514646d9a78cc7c6fca405ba"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "19d3154fa44964282306dbf0dbfd94744bf31ee6ce54dcca7f4e867a5c280012"
+    },
+    {
+      "path": "sdk/ontology/actions/appendReceptionAuditEntry.ts",
+      "sha256": "0f56a5680c8bfecf26f7be6114dea1169ed9351c2e3c3b62c8aa2f878b317d15"
+    },
+    {
+      "path": "sdk/ontology/actions/applyReceptionGovernance.ts",
+      "sha256": "e9698cedb733e0362be1bdb4e8336e791fe4df6e7d2ae4377ed4aadc47081244"
+    },
+    {
+      "path": "sdk/ontology/actions/captureReceptionIntake.ts",
+      "sha256": "21c0e2adf54121d7e9b8a5128c5ad8c705c450aadd697933c831d67dd4f5b0c9"
+    },
+    {
+      "path": "sdk/ontology/actions/commitReceptionBooking.ts",
+      "sha256": "4cb4722add6a1c59ecc6b866b1ab7a3af69a54fbf2bd49257cdcc3bae607302b"
+    },
+    {
+      "path": "sdk/ontology/actions/generateReceptionAdvice.ts",
+      "sha256": "d7315835b7130b2cce200b03d2fc7701c94fb2277f1b41a05f8a877d94eb5ee6"
+    },
+    {
+      "path": "sdk/ontology/actions/recordReceptionDecision.ts",
+      "sha256": "ae59f0cd7f7a3a0c0033562dd3d9d3c3e4907d5432453a110cb97d0d14bc237b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a5303c8fb9f903e3d07360cb11d2158780da1f7d8a6312c9ec2ce48f3c884762"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a86a27cd808389fae363226e45c1d917169c0a1a30b1297715691b936b055d88"
+    },
+    {
+      "path": "sdk/ontology/objects/CommittedBooking.ts",
+      "sha256": "31613292719465cc786547a34237348f514dd05574f336f86d5cab3462681ad1"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionAdvice.ts",
+      "sha256": "d1514a67e8d5e6609be753489babd6031662ef22c261a0b069910882e161fe39"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionAuditLedger.ts",
+      "sha256": "f8f44db7655385b63460194d8d7f40623a72535d287b84f7e154f3795f65bd5f"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionDecision.ts",
+      "sha256": "e3b4d1d8cb252e8fc686ef88a540fb4fc83d8c2af805f4b21e6de1e1be80fe05"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionGovernance.ts",
+      "sha256": "44ee07bf1da9e435359f73db2f0f0f41900033c25931a3e938be85d15a385654"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionIntake.ts",
+      "sha256": "5f8b19b74acc07fcdd5f9a03c6abcb8d14d8f5681d48e13a66070432fc740d59"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
