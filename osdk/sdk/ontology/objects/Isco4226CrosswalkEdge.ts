@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReceptionDecision } from './ReceptionDecision.js';
+import type { Isco4226ConceptNode } from './Isco4226ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommittedBooking {
+export namespace Isco4226CrosswalkEdge {
   export type PropertyKeys =
-    | 'bookedAt'
-    | 'bookingId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'linkedDecisionId'
-    | 'slotEnd'
-    | 'slotStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bookingRecords: $SingleLinkAccessor<ReceptionDecision>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4226ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly bookingId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +58,9 @@ export namespace CommittedBooking {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace CommittedBooking {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedDecisionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedDecisionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotStart'
+     *   display name: 'TargetConceptCode'
      */
-    readonly slotStart: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CommittedBooking {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommittedBooking, CommittedBooking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4226CrosswalkEdge, Isco4226CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommittedBooking.Props = keyof CommittedBooking.Props,
-  > = $Osdk.Instance<CommittedBooking, OPTIONS, K>;
+    K extends keyof Isco4226CrosswalkEdge.Props = keyof Isco4226CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4226CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommittedBooking.Props = keyof CommittedBooking.Props,
+    K extends keyof Isco4226CrosswalkEdge.Props = keyof Isco4226CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommittedBooking extends $ObjectTypeDefinition {
+export interface Isco4226CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommittedBooking';
-  primaryKeyApiName: 'bookingId';
+  apiName: 'Isco4226CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommittedBooking.ObjectSet;
-    props: CommittedBooking.Props;
-    linksType: CommittedBooking.Links;
-    strictProps: CommittedBooking.StrictProps;
-    requiredProps: 'bookingId';
-    apiName: 'CommittedBooking';
-    description: 'A confirmed appointment slot on the calendar, created only after a decision reaches commit. The governor checks new proposals against this record deterministically.';
-    displayName: 'Committed Booking';
+    objectSet: Isco4226CrosswalkEdge.ObjectSet;
+    props: Isco4226CrosswalkEdge.Props;
+    linksType: Isco4226CrosswalkEdge.Links;
+    strictProps: Isco4226CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4226CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4226 concepts to external registries.';
+    displayName: 'ISCO-4226 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface CommittedBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bookingRecords: $ObjectMetadata.Link<ReceptionDecision, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco4226ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      bookedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'ConceptNodeId'
        */
-      bookingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +193,9 @@ export interface CommittedBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface CommittedBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedDecisionId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedDecisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotStart'
+       *   display name: 'TargetConceptCode'
        */
-      slotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CommittedBooking extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommittedBooking';
+    rid: 'ri.Isco4226CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'bookingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommittedBooking = {
+export const Isco4226CrosswalkEdge = {
   type: 'object',
-  apiName: 'CommittedBooking',
+  apiName: 'Isco4226CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommittedBooking',
+    rid: 'ri.Isco4226CrosswalkEdge',
   },
-} satisfies CommittedBooking & { internalDoNotUseMetadata: { rid: string } } as CommittedBooking;
+} satisfies Isco4226CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4226CrosswalkEdge;

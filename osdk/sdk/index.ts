@@ -1,23 +1,16 @@
-export {
-  appendReceptionAuditEntry,
-  applyReceptionGovernance,
-  captureReceptionIntake,
-  commitReceptionBooking,
-  generateReceptionAdvice,
-  recordReceptionDecision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CommittedBooking,
-  ReceptionAdvice,
-  ReceptionAuditLedger,
-  ReceptionDecision,
-  ReceptionGovernance,
-  ReceptionIntake,
+  RepositoryAnchor,
+  Isco4226ConceptNode,
+  Isco4226CrosswalkEdge,
+  Isco4226Receipt,
+  Isco4226SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

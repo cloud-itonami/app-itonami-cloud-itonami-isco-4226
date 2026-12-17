@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4226" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityreceptiondesk" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4226" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4226" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Reception Desk Ontology" as const;
-export const ONTOLOGY_SUMMARY = "ISCO-08 4226 (Receptionists, general) ontology modeling the langgraph StateGraph pipeline of intake → advise → govern → decide → commit/hold with deterministic no-double-booking enforcement." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-reception-desk-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4226 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4226: cloud-itonami-isco-4226" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4226ToRepositoryAnchor",
+    "fromObject": "Isco4226SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4226ToCanonicalParent",
+    "fromObject": "Isco4226SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4226-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ReceptionIntake": "intakeId",
-  "ReceptionAdvice": "adviceId",
-  "ReceptionGovernance": "governanceId",
-  "ReceptionDecision": "decisionId",
-  "CommittedBooking": "bookingId",
-  "ReceptionAuditLedger": "ledgerEntryId"
+  "Isco4226SchemeEntry": "schemeEntryId",
+  "Isco4226ConceptNode": "conceptNodeId",
+  "Isco4226CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4226Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "capture-reception-intake": {
-    "objectType": "ReceptionIntake",
-    "primaryKey": "intakeId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4226SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "generate-reception-advice": {
-    "objectType": "ReceptionAdvice",
-    "primaryKey": "adviceId"
+  "register-concept-node": {
+    "objectType": "Isco4226ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "apply-reception-governance": {
-    "objectType": "ReceptionGovernance",
-    "primaryKey": "governanceId"
-  },
-  "record-reception-decision": {
-    "objectType": "ReceptionDecision",
-    "primaryKey": "decisionId"
-  },
-  "commit-reception-booking": {
-    "objectType": "CommittedBooking",
-    "primaryKey": "bookingId"
-  },
-  "append-reception-audit-entry": {
-    "objectType": "ReceptionAuditLedger",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4226CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

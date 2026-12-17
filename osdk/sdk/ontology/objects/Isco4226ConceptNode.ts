@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReceptionIntake } from './ReceptionIntake.js';
-import type { ReceptionGovernance } from './ReceptionGovernance.js';
+import type { Isco4226SchemeEntry } from './Isco4226SchemeEntry.js';
+import type { Isco4226CrosswalkEdge } from './Isco4226CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReceptionAdvice {
+export namespace Isco4226ConceptNode {
   export type PropertyKeys =
-    | 'adviceId'
-    | 'adviceRationale'
-    | 'advisedAt'
-    | 'confidenceScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'linkedIntakeId'
-    | 'slotAvailable'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly adviceRecord: ReceptionGovernance.ObjectSet;
-    readonly adviceRecords: $SingleLinkAccessor<ReceptionIntake>;
+    readonly crosswalkEdges: Isco4226CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4226SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdviceId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly adviceId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdviceRationale'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adviceRationale: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdvisedAt'
+     *   display name: 'ClassificationCode'
      */
-    readonly advisedAt: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +91,33 @@ export namespace ReceptionAdvice {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedIntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedIntakeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotAvailable'
+     *   display name: 'ParentConceptCode'
      */
-    readonly slotAvailable: $PropType['boolean'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace ReceptionAdvice {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReceptionAdvice, ReceptionAdvice.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4226ConceptNode, Isco4226ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionAdvice.Props = keyof ReceptionAdvice.Props,
-  > = $Osdk.Instance<ReceptionAdvice, OPTIONS, K>;
+    K extends keyof Isco4226ConceptNode.Props = keyof Isco4226ConceptNode.Props,
+  > = $Osdk.Instance<Isco4226ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionAdvice.Props = keyof ReceptionAdvice.Props,
+    K extends keyof Isco4226ConceptNode.Props = keyof Isco4226ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReceptionAdvice extends $ObjectTypeDefinition {
+export interface Isco4226ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReceptionAdvice';
-  primaryKeyApiName: 'adviceId';
+  apiName: 'Isco4226ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReceptionAdvice.ObjectSet;
-    props: ReceptionAdvice.Props;
-    linksType: ReceptionAdvice.Links;
-    strictProps: ReceptionAdvice.StrictProps;
-    requiredProps: 'adviceId';
-    apiName: 'ReceptionAdvice';
-    description: 'The advisor node output — a recommendation on whether a proposed slot is available, with confidence scoring. Never trusted as authoritative; always subject to governor review.';
-    displayName: 'Reception Advice';
+    objectSet: Isco4226ConceptNode.ObjectSet;
+    props: Isco4226ConceptNode.Props;
+    linksType: Isco4226ConceptNode.Links;
+    strictProps: Isco4226ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco4226ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-4226 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +169,43 @@ export interface ReceptionAdvice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adviceRecord: $ObjectMetadata.Link<ReceptionGovernance, true>;
-      adviceRecords: $ObjectMetadata.Link<ReceptionIntake, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco4226CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4226SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'adviceId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdviceId'
+       *   display name: 'CanonicalLabel'
        */
-      adviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdviceRationale'
+       *   display name: 'CanonicalTargetId'
        */
-      adviceRationale: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdvisedAt'
+       *   display name: 'ClassificationCode'
        */
-      advisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +233,33 @@ export interface ReceptionAdvice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'HierarchyDepth'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedIntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedIntakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotAvailable'
+       *   display name: 'ParentConceptCode'
        */
-      slotAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface ReceptionAdvice extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ReceptionAdvice';
+    rid: 'ri.Isco4226ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'adviceId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReceptionAdvice = {
+export const Isco4226ConceptNode = {
   type: 'object',
-  apiName: 'ReceptionAdvice',
+  apiName: 'Isco4226ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'adviceId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReceptionAdvice',
+    rid: 'ri.Isco4226ConceptNode',
   },
-} satisfies ReceptionAdvice & { internalDoNotUseMetadata: { rid: string } } as ReceptionAdvice;
+} satisfies Isco4226ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco4226ConceptNode;

@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace applyReceptionGovernance {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adviceId: {
-      displayName: 'AdviceId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    businessRegistered: {
-      displayName: 'BusinessRegistered';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    collisionDetected: {
-      displayName: 'CollisionDetected';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,41 +53,41 @@ export namespace applyReceptionGovernance {
       nullable: false;
       type: 'string';
     };
-    governanceId: {
-      displayName: 'GovernanceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governanceVerdict: {
-      displayName: 'GovernanceVerdict';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    governedAt: {
-      displayName: 'GovernedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    linkedAdviceId: {
-      displayName: 'LinkedAdviceId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    timeArithmeticValid: {
-      displayName: 'TimeArithmeticValid';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,14 +104,16 @@ export namespace applyReceptionGovernance {
   };
 
   /**
-   * Run deterministic validation against the committed calendar, checking for double-booking collisions and time-arithmetic validity.
+   * Deterministically register a ISCO-4226 concept node from the official codebook.
    */
   export interface Params {
-    readonly adviceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly businessRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly collisionDetected: ActionParam.PrimitiveType<'boolean'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,17 +121,17 @@ export namespace applyReceptionGovernance {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceVerdict?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly governedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly linkedAdviceId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly timeArithmeticValid: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace applyReceptionGovernance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run deterministic validation against the committed calendar, checking for double-booking collisions and time-arithmetic validity.
+     * Deterministically register a ISCO-4226 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: applyReceptionGovernance.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<applyReceptionGovernance.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run deterministic validation against the committed calendar, checking for double-booking collisions and time-arithmetic validity.
+ * Deterministically register a ISCO-4226 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [adviceId]
- * @param {ActionParam.PrimitiveType<"boolean">} [businessRegistered]
- * @param {ActionParam.PrimitiveType<"boolean">} collisionDetected
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governanceVerdict]
- * @param {ActionParam.PrimitiveType<"timestamp">} [governedAt]
- * @param {ActionParam.PrimitiveType<"string">} linkedAdviceId
- * @param {ActionParam.PrimitiveType<"boolean">} timeArithmeticValid
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface applyReceptionGovernance extends ActionDefinition<applyReceptionGovernance.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'applyReceptionGovernance';
-    description: 'Run deterministic validation against the committed calendar, checking for double-booking collisions and time-arithmetic validity.';
-    displayName: 'Apply Reception Governance';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-4226 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ReceptionGovernance: {
+      Isco4226ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: applyReceptionGovernance.ParamsDefinition;
-    rid: 'ri.action.apply-reception-governance';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'apply-reception-governance';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: applyReceptionGovernance.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'applyReceptionGovernance';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'apply-reception-governance';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const applyReceptionGovernance: applyReceptionGovernance = {
-  apiName: 'applyReceptionGovernance',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'apply-reception-governance',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
