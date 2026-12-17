@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReceptionAdvice } from './ReceptionAdvice.js';
-import type { ReceptionDecision } from './ReceptionDecision.js';
+import type { Isco4226ConceptNode } from './Isco4226ConceptNode.js';
+import type { Isco4226Receipt } from './Isco4226Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReceptionGovernance {
+export namespace Isco4226SchemeEntry {
   export type PropertyKeys =
-    | 'adviceId'
-    | 'businessRegistered'
-    | 'collisionDetected'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'governanceId'
     | 'governanceStatus'
-    | 'governanceVerdict'
-    | 'governedAt'
-    | 'linkedAdviceId'
-    | 'timeArithmeticValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceRecord: ReceptionDecision.ObjectSet;
-    readonly governanceRecords: $SingleLinkAccessor<ReceptionAdvice>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco4226ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco4226Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdviceId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly adviceId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BusinessRegistered'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessRegistered: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CollisionDetected'
+     *   display name: 'CodebookDigest'
      */
-    readonly collisionDetected: $PropType['boolean'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +82,39 @@ export namespace ReceptionGovernance {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceId'
-     */
-    readonly governanceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceVerdict'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governanceVerdict: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly governedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedAdviceId'
+     *   display name: 'RevisionLabel'
      */
-    readonly linkedAdviceId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TimeArithmeticValid'
+     *   display name: 'SchemeCode'
      */
-    readonly timeArithmeticValid: $PropType['boolean'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace ReceptionGovernance {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReceptionGovernance, ReceptionGovernance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4226SchemeEntry, Isco4226SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionGovernance.Props = keyof ReceptionGovernance.Props,
-  > = $Osdk.Instance<ReceptionGovernance, OPTIONS, K>;
+    K extends keyof Isco4226SchemeEntry.Props = keyof Isco4226SchemeEntry.Props,
+  > = $Osdk.Instance<Isco4226SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionGovernance.Props = keyof ReceptionGovernance.Props,
+    K extends keyof Isco4226SchemeEntry.Props = keyof Isco4226SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReceptionGovernance extends $ObjectTypeDefinition {
+export interface Isco4226SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReceptionGovernance';
-  primaryKeyApiName: 'governanceId';
+  apiName: 'Isco4226SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReceptionGovernance.ObjectSet;
-    props: ReceptionGovernance.Props;
-    linksType: ReceptionGovernance.Links;
-    strictProps: ReceptionGovernance.StrictProps;
-    requiredProps: 'governanceId';
-    apiName: 'ReceptionGovernance';
-    description: 'The governor node output — deterministic validation of the proposed slot against the committed calendar, enforcing no-double-booking and time-arithmetic invariants.';
-    displayName: 'Reception Governance';
+    objectSet: Isco4226SchemeEntry.ObjectSet;
+    props: Isco4226SchemeEntry.Props;
+    linksType: Isco4226SchemeEntry.Links;
+    strictProps: Isco4226SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco4226SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-4226).';
+    displayName: 'ISCO-4226 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +166,39 @@ export interface ReceptionGovernance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceRecord: $ObjectMetadata.Link<ReceptionDecision, true>;
-      governanceRecords: $ObjectMetadata.Link<ReceptionAdvice, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco4226ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco4226Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governanceId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdviceId'
+       *   display name: 'CanonicalParentScheme'
        */
-      adviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BusinessRegistered'
+       *   display name: 'CanonicalTargetId'
        */
-      businessRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CollisionDetected'
+       *   display name: 'CodebookDigest'
        */
-      collisionDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +220,39 @@ export interface ReceptionGovernance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceId'
-       */
-      governanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceVerdict'
+       *   display name: 'OntologyVerificationState'
        */
-      governanceVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      governedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedAdviceId'
+       *   display name: 'RevisionLabel'
        */
-      linkedAdviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TimeArithmeticValid'
+       *   display name: 'SchemeCode'
        */
-      timeArithmeticValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface ReceptionGovernance extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ReceptionGovernance';
+    rid: 'ri.Isco4226SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'governanceId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReceptionGovernance = {
+export const Isco4226SchemeEntry = {
   type: 'object',
-  apiName: 'ReceptionGovernance',
+  apiName: 'Isco4226SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governanceId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReceptionGovernance',
+    rid: 'ri.Isco4226SchemeEntry',
   },
-} satisfies ReceptionGovernance & { internalDoNotUseMetadata: { rid: string } } as ReceptionGovernance;
+} satisfies Isco4226SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco4226SchemeEntry;

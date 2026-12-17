@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReceptionAdvice } from './ReceptionAdvice.js';
-import type { ReceptionAuditLedger } from './ReceptionAuditLedger.js';
+import type { Isco4226SchemeEntry } from './Isco4226SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReceptionIntake {
+export namespace Isco4226Receipt {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'isUrgent'
-    | 'requestedSlotEnd'
-    | 'requestedSlotStart'
-    | 'requesterName'
-    | 'requestType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intakeRecord: ReceptionAdvice.ObjectSet;
-    readonly intakeRecordViaIntakeHasAuditTrail: ReceptionAuditLedger.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4226SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace ReceptionIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'ReceiptId'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestedSlotEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedSlotEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedSlotStart'
+     *   display name: 'RootCid'
      */
-    readonly requestedSlotStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequesterName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requesterName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestType'
+     *   display name: 'StorageBackend'
      */
-    readonly requestType: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ReceptionIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReceptionIntake, ReceptionIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4226Receipt, Isco4226Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionIntake.Props = keyof ReceptionIntake.Props,
-  > = $Osdk.Instance<ReceptionIntake, OPTIONS, K>;
+    K extends keyof Isco4226Receipt.Props = keyof Isco4226Receipt.Props,
+  > = $Osdk.Instance<Isco4226Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReceptionIntake.Props = keyof ReceptionIntake.Props,
+    K extends keyof Isco4226Receipt.Props = keyof Isco4226Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReceptionIntake extends $ObjectTypeDefinition {
+export interface Isco4226Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReceptionIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isco4226Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReceptionIntake.ObjectSet;
-    props: ReceptionIntake.Props;
-    linksType: ReceptionIntake.Links;
-    strictProps: ReceptionIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'ReceptionIntake';
-    description: 'An incoming booking request or inquiry captured at the reception desk, representing the first node of the langgraph StateGraph.';
-    displayName: 'Reception Intake';
+    objectSet: Isco4226Receipt.ObjectSet;
+    props: Isco4226Receipt.Props;
+    linksType: Isco4226Receipt.Links;
+    strictProps: Isco4226Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4226Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4226.';
+    displayName: 'ISCO-4226 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ReceptionIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecord: $ObjectMetadata.Link<ReceptionAdvice, true>;
-      intakeRecordViaIntakeHasAuditTrail: $ObjectMetadata.Link<ReceptionAuditLedger, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4226SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface ReceptionIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'ReceiptId'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedSlotEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedSlotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedSlotStart'
+       *   display name: 'RootCid'
        */
-      requestedSlotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequesterName'
+       *   display name: 'SchemeEntryId'
        */
-      requesterName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestType'
+       *   display name: 'StorageBackend'
        */
-      requestType: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ReceptionIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReceptionIntake';
+    rid: 'ri.Isco4226Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReceptionIntake = {
+export const Isco4226Receipt = {
   type: 'object',
-  apiName: 'ReceptionIntake',
+  apiName: 'Isco4226Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReceptionIntake',
+    rid: 'ri.Isco4226Receipt',
   },
-} satisfies ReceptionIntake & { internalDoNotUseMetadata: { rid: string } } as ReceptionIntake;
+} satisfies Isco4226Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4226Receipt;
